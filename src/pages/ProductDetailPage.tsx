@@ -1,0 +1,702 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Film,
+  Heart,
+  Image as ImageIcon,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Star,
+  X,
+} from 'lucide-react';
+import { useStore } from '../context/StoreContext';
+import { ProductCard } from '../components/ProductCard';
+import { LuxuryVideoPlayer } from '../components/LuxuryVideoPlayer';
+import { PRODUCT_VIDEO_MAP } from '../data/initialCatalog';
+import { buildWhatsAppInquiryUrl, formatINR, updateDocumentMeta } from '../lib/format';
+
+interface GallerySlot {
+  slot: 1 | 2 | 3 | 4;
+  kind: 'image' | 'video';
+  label: string;
+  shortLabel: string;
+  url: string | null;
+  posterUrl?: string;
+}
+
+export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }) => {
+  const {
+    products,
+    reviews,
+    settings,
+    navigate,
+    addToCart,
+    toggleWishlist,
+    isInWishlist,
+    startBuyNowSingle,
+    submitReview,
+  } = useStore();
+
+  const product = useMemo(
+    () => products.find((p) => p.id === productId || p.code === productId) || null,
+    [products, productId]
+  );
+
+  // Dynamically include ONLY photographs and videos that actually exist for this product,
+  // preserving mandatory order: AI Generated -> Real Photo -> On Model -> Connected Video.
+  // Zero empty image placeholders or blank slots.
+  const gallerySlots: GallerySlot[] = useMemo(() => {
+    if (!product) return [];
+    const available: GallerySlot[] = [];
+
+    if (product.studioImage && product.studioImage.trim()) {
+      available.push({
+        slot: (available.length + 1) as 1 | 2 | 3 | 4,
+        kind: 'image',
+        label: 'AI Generated Product Image',
+        shortLabel: 'AI Product',
+        url: product.studioImage,
+      });
+    }
+    if (product.realImage && product.realImage.trim()) {
+      available.push({
+        slot: (available.length + 1) as 1 | 2 | 3 | 4,
+        kind: 'image',
+        label: 'Real Product Image',
+        shortLabel: 'Real Photo',
+        url: product.realImage,
+      });
+    }
+    if (product.modelImage && product.modelImage.trim()) {
+      available.push({
+        slot: (available.length + 1) as 1 | 2 | 3 | 4,
+        kind: 'image',
+        label: 'Model Wearing Image',
+        shortLabel: 'On Model',
+        url: product.modelImage,
+      });
+    }
+
+    const matchedVideo =
+      PRODUCT_VIDEO_MAP[product.code] ||
+      settings.heroVideos?.find((v) => v.productId === product.code || v.productId === product.id);
+    if (matchedVideo?.url && matchedVideo.url.trim()) {
+      available.push({
+        slot: (available.length + 1) as 1 | 2 | 3 | 4,
+        kind: 'video',
+        label: matchedVideo.title || 'Product Showcase Video',
+        shortLabel: 'Video',
+        url: matchedVideo.url,
+        posterUrl: matchedVideo.posterUrl,
+      });
+    }
+
+    return available;
+  }, [product, settings.heroVideos]);
+
+  const [activeSlotIdx, setActiveSlotIdx] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoomScale, setZoomScale] = useState(1);
+  const touchStartX = useRef<number | null>(null);
+
+  // Product review submission state
+  const [reviewName, setReviewName] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewText, setReviewText] = useState('');
+  const [showReviewBox, setShowReviewBox] = useState(false);
+
+  useEffect(() => {
+    setActiveSlotIdx(0);
+    setQuantity(1);
+    setZoomScale(1);
+  }, [productId]);
+
+  useEffect(() => {
+    if (activeSlotIdx >= gallerySlots.length && gallerySlots.length > 0) {
+      setActiveSlotIdx(0);
+    }
+  }, [activeSlotIdx, gallerySlots.length]);
+
+  // SEO Meta & Product JSON-LD
+  useEffect(() => {
+    if (!product) {
+      updateDocumentMeta('Product Not Found – Tara Imitation Jewelry');
+      return;
+    }
+    updateDocumentMeta(
+      `${product.name} (${product.code}) – Tara Imitation Jewelry`,
+      product.description.slice(0, 155)
+    );
+
+    const scriptId = 'tara-product-jsonld';
+    document.getElementById(scriptId)?.remove();
+    const primaryUrl = product.studioImage || product.realImage || product.modelImage || '';
+    const jsonLd: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      sku: product.code,
+      category: product.categoryName,
+      description: product.description,
+      image: primaryUrl ? [window.location.origin + primaryUrl] : [],
+      brand: { '@type': 'Brand', name: 'Tara Imitation Jewelry' },
+    };
+    if (product.price !== null && product.price > 0) {
+      jsonLd.offers = {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: 'https://schema.org/InStock',
+      };
+    }
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+
+    return () => {
+      document.getElementById(scriptId)?.remove();
+    };
+  }, [product]);
+
+  if (!product) {
+    return (
+      <main className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <h1 className="font-serif text-3xl text-[#49392C] mb-2">Design Not Found</h1>
+        <p className="text-sm text-[#796750] mb-6">
+          This jewellery design may have been moved or updated.
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="px-6 py-2.5 rounded-lg bg-[#695441] text-[#F6EFE3] text-sm font-medium"
+        >
+          Return to Homepage
+        </button>
+      </main>
+    );
+  }
+
+  const activeSlot = gallerySlots[activeSlotIdx] || gallerySlots[0];
+  const hasPrice = product.price !== null && product.price > 0;
+  const saved = isInWishlist(product.id);
+
+  // Genuine owner-approved reviews for this product
+  const productReviews = reviews.filter((r) => r.approved && r.productId === product.id).slice(0, 2);
+
+  // Related products: same category first, then adjacent collections, zero duplicates
+  const relatedProducts = useMemo(() => {
+    const sameCat = products.filter(
+      (p) => p.active && p.id !== product.id && p.categoryId === product.categoryId
+    );
+    const others = products.filter(
+      (p) => p.active && p.id !== product.id && p.categoryId !== product.categoryId
+    );
+    return [...sameCat, ...others].slice(0, 4);
+  }, [products, product]);
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (reviewName.trim().length < 2 || reviewText.trim().length < 5) return;
+    await submitReview({
+      productId: product.id,
+      customerName: reviewName.trim(),
+      rating: reviewRating,
+      comment: reviewText.trim(),
+    });
+    setReviewName('');
+    setReviewText('');
+    setReviewRating(5);
+    setShowReviewBox(false);
+  };
+
+  return (
+    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-9">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="text-xs text-[#796750] mb-5 flex items-center gap-2 flex-wrap">
+        <button type="button" onClick={() => navigate('/')} className="hover:text-[#49392C]">
+          Home
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+          type="button"
+          onClick={() => navigate(`/category/${product.categoryId}`)}
+          className="hover:text-[#49392C]"
+        >
+          {product.categoryName}
+        </button>
+        <span aria-hidden="true">/</span>
+        <span className="text-[#49392C] font-medium tabular-nums">{product.code}</span>
+      </nav>
+
+      {/* Main Split: Sticky 3-Photo Gallery Left + Contiguous Purchase Module Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        {/* Image & Connected Video Gallery (Part 18.1 & 18.2) */}
+        <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-3">
+          <div
+            className={`relative rounded-2xl overflow-hidden border border-[#DCCBB1] ${
+              activeSlot?.kind === 'video' ? 'bg-[#1A1410]' : 'aspect-[4/5] bg-[#E4D4BC]'
+            }`}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || activeSlot?.kind === 'video') return;
+              const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(delta) > 40) {
+                setActiveSlotIdx((prev) =>
+                  delta > 0
+                    ? (prev - 1 + gallerySlots.length) % gallerySlots.length
+                    : (prev + 1) % gallerySlots.length
+                );
+              }
+            }}
+          >
+            {activeSlot?.kind === 'video' && activeSlot.url ? (
+              <div className="w-full flex items-center justify-center bg-[#1A1410]">
+                <LuxuryVideoPlayer
+                  src={activeSlot.url}
+                  poster={activeSlot.posterUrl}
+                  title={`${product.name} – Showcase Film`}
+                  autoPlay
+                  muted={false}
+                  loop
+                  showNativeControls
+                  preload="auto"
+                  className="w-full"
+                />
+              </div>
+            ) : activeSlot?.url ? (
+              <>
+                <img
+                  src={activeSlot.url}
+                  alt={`${product.name} – ${activeSlot.shortLabel}`}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center transition-transform duration-300 cursor-zoom-in"
+                  onClick={() => setLightboxOpen(true)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Open full screen zoom"
+                  className="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-[#49392C]/75 text-[#F6EFE3] text-xs font-medium flex items-center gap-1.5 hover:bg-[#49392C] transition-colors"
+                >
+                  <Expand className="w-3.5 h-3.5" />
+                  <span>Full View</span>
+                </button>
+              </>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F1E8D9]">
+                <ImageIcon className="w-8 h-8 text-[#B89A69] mb-3" strokeWidth={1.5} />
+                <p className="font-serif text-xl text-[#49392C]">{activeSlot?.label}</p>
+                <p className="text-xs text-[#796750] mt-1.5 max-w-xs">
+                  This photo slot has not been uploaded by the owner yet. View the available product photo using the thumbnails below.
+                </p>
+              </div>
+            )}
+
+            {/* Gallery Prev / Next (only when more than 1 available photo/video exists) */}
+            {activeSlot?.kind !== 'video' && gallerySlots.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlotIdx((prev) => (prev - 1 + gallerySlots.length) % gallerySlots.length)
+                  }
+                  aria-label="Previous media"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#F6EFE3]/85 text-[#49392C] flex items-center justify-center hover:bg-[#F6EFE3] shadow-xs"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlotIdx((prev) => (prev + 1) % gallerySlots.length)}
+                  aria-label="Next media"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#F6EFE3]/85 text-[#49392C] flex items-center justify-center hover:bg-[#F6EFE3] shadow-xs"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Dynamic Thumbnail Strip: renders ONLY actual available photographs/videos (no empty boxes) */}
+          {gallerySlots.length > 1 && (
+            <div
+              className={`grid gap-2.5 ${
+                gallerySlots.length === 2
+                  ? 'grid-cols-2'
+                  : gallerySlots.length === 4
+                    ? 'grid-cols-4'
+                    : 'grid-cols-3'
+              }`}
+            >
+              {gallerySlots.map((slot, idx) => {
+                const isSelected = idx === activeSlotIdx;
+                return (
+                  <button
+                    key={`${slot.kind}-${slot.slot}`}
+                    type="button"
+                    onClick={() => setActiveSlotIdx(idx)}
+                    className={`rounded-xl overflow-hidden border text-left transition-all ${
+                      isSelected
+                        ? 'border-[#695441] ring-2 ring-[#C3A477]/50 bg-[#F6EFE3]'
+                        : 'border-[#DCCBB1] bg-[#F6EFE3]/85 hover:border-[#C3A477]'
+                    }`}
+                  >
+                    <div className="aspect-[4/3] bg-[#E4D4BC] overflow-hidden flex items-center justify-center relative">
+                      {slot.kind === 'video' ? (
+                        <>
+                          {slot.posterUrl ? (
+                            <img
+                              src={slot.posterUrl}
+                              alt={`${product.name} video preview`}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-[#241B15]" />
+                          )}
+                          <span className="absolute inset-0 bg-[#1A1410]/40 flex items-center justify-center text-[#F6EFE3]">
+                            <Film className="w-5 h-5" />
+                          </span>
+                        </>
+                      ) : (
+                        <img
+                          src={slot.url!}
+                          alt={`${product.name} ${slot.shortLabel}`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <p className="px-2 py-1.5 text-[11px] font-medium text-[#49392C] truncate text-center">
+                      {slot.slot}. {slot.shortLabel}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Product Info & Contiguous Purchase Module (Part 18.3–18.5) */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="bg-[#F6EFE3] border border-[#DCCBB1] rounded-2xl p-5 sm:p-7 space-y-5 shadow-[0_6px_22px_rgba(73,57,44,0.05)]">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-[#796750] tabular-nums">
+                <span>{product.categoryName}</span>
+                <span aria-hidden="true">·</span>
+                <span>ID: {product.code}</span>
+                {product.stock !== null && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{product.stock > 0 ? `${product.stock} Available` : 'Out of Stock'}</span>
+                  </>
+                )}
+              </div>
+
+              <h1 className="mt-2 font-serif text-2xl sm:text-4xl font-semibold text-[#49392C] leading-tight">
+                {product.name}
+              </h1>
+
+              {/* Price Display (Never Invented) */}
+              <div className="mt-4 pt-4 border-t border-[#E4D4BC]">
+                {hasPrice ? (
+                  <div>
+                    <p className="text-2xl sm:text-3xl font-semibold text-[#49392C] tabular-nums">
+                      {formatINR(product.price!)}
+                    </p>
+                    <p className="text-xs text-[#796750] mt-1">
+                      Direct WhatsApp confirmation · Apply Spin &amp; Win coupon at checkout
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-[#EDE2CF] border border-[#C3A477]/60">
+                    <p className="text-base font-semibold text-[#8C6A34]">Price Coming Soon</p>
+                    <p className="text-xs text-[#796750] mt-1">
+                      Purchasing is enabled as soon as Tara Imitation Jewelry updates the price for {product.code}. Tap below to ask directly on WhatsApp.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Quantity & Primary Actions */}
+            <div className="space-y-3">
+              {hasPrice && (
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-medium text-[#796750]">Quantity</span>
+                  <div className="inline-flex items-center border border-[#D4BFA2] rounded-lg bg-[#EDE2CF]">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="w-9 h-9 flex items-center justify-center text-[#49392C] hover:bg-[#E4D4BC] rounded-l-lg"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="w-10 text-center text-sm font-semibold tabular-nums">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.min(50, q + 1))}
+                      aria-label="Increase quantity"
+                      className="w-9 h-9 flex items-center justify-center text-[#49392C] hover:bg-[#E4D4BC] rounded-r-lg"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  disabled={!hasPrice}
+                  onClick={() => addToCart(product.id, quantity)}
+                  className="py-3 px-4 rounded-xl border border-[#695441] text-[#695441] text-sm font-semibold hover:bg-[#E4D4BC] disabled:opacity-45 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add to Cart</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!hasPrice}
+                  onClick={() => startBuyNowSingle(product.id, quantity)}
+                  className="py-3 px-4 rounded-xl bg-[#695441] text-[#F6EFE3] text-sm font-semibold hover:bg-[#554233] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                >
+                  Buy Now
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(product.id)}
+                  className="py-2.5 px-4 rounded-xl bg-[#EDE2CF] border border-[#DCCBB1] text-[#49392C] text-sm font-medium hover:border-[#C3A477] transition-colors flex items-center justify-center gap-2"
+                >
+                  <Heart
+                    className="w-4 h-4"
+                    fill={saved ? '#C3A477' : 'none'}
+                    color={saved ? '#8C6A34' : '#49392C'}
+                  />
+                  <span>{saved ? 'Saved in Wishlist' : 'Add to Wishlist'}</span>
+                </button>
+
+                <a
+                  href={buildWhatsAppInquiryUrl(product.name, product.code, settings.whatsappNumber)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-4 rounded-xl bg-[#F1E8D9] border border-[#C3A477]/70 text-[#49392C] text-sm font-medium hover:bg-[#E4D4BC] transition-colors flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#695441]" />
+                  <span>Inquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Description */}
+            <div className="pt-4 border-t border-[#E4D4BC]">
+              <h2 className="font-serif text-xl font-semibold text-[#49392C] mb-2">
+                Design &amp; Craftsmanship
+              </h2>
+              <p className="text-sm text-[#5A4738] leading-relaxed">{product.description}</p>
+            </div>
+
+            {/* Specifications */}
+            {product.specifications && Object.keys(product.specifications).length > 0 && (
+              <div className="pt-4 border-t border-[#E4D4BC]">
+                <h2 className="font-serif text-xl font-semibold text-[#49392C] mb-3">
+                  Specifications
+                </h2>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                  {product.specifications.jewelleryType && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Jewellery Type</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.jewelleryType}</dd>
+                    </div>
+                  )}
+                  {product.specifications.finish && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Finish &amp; Tone</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.finish}</dd>
+                    </div>
+                  )}
+                  {product.specifications.stones && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Stone Detailing</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.stones}</dd>
+                    </div>
+                  )}
+                  {product.specifications.pearls && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Pearl / Drop Work</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.pearls}</dd>
+                    </div>
+                  )}
+                  {product.specifications.occasion && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Recommended Occasion</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.occasion}</dd>
+                    </div>
+                  )}
+                  {product.specifications.contents && (
+                    <div>
+                      <dt className="text-xs text-[#796750]">Set Includes</dt>
+                      <dd className="text-[#49392C] font-medium">{product.specifications.contents}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            )}
+          </div>
+
+          {/* Part 18.6 – Genuine Product Reviews */}
+          <div className="bg-[#F6EFE3] border border-[#DCCBB1] rounded-2xl p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <h2 className="font-serif text-xl font-semibold text-[#49392C]">Customer Reviews</h2>
+              <button
+                type="button"
+                onClick={() => setShowReviewBox((v) => !v)}
+                className="text-xs font-medium text-[#695441] underline hover:text-[#49392C]"
+              >
+                Write a Review
+              </button>
+            </div>
+
+            {showReviewBox && (
+              <form onSubmit={handleReviewSubmit} className="mb-5 p-4 rounded-xl bg-[#EDE2CF] border border-[#DCCBB1] space-y-3">
+                <input
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={80}
+                  value={reviewName}
+                  onChange={(e) => setReviewName(e.target.value)}
+                  placeholder="Your Name"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F6EFE3] border border-[#D4BFA2] text-sm"
+                />
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button key={n} type="button" onClick={() => setReviewRating(n)} aria-label={`${n} stars`}>
+                      <Star className="w-4 h-4" fill={n <= reviewRating ? '#C3A477' : 'none'} color="#B89A69" />
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  required
+                  minLength={5}
+                  maxLength={800}
+                  rows={2}
+                  value={reviewText}
+                  onChange={(e) => setReviewText(e.target.value)}
+                  placeholder="Share your thoughts on this piece..."
+                  className="w-full px-3 py-2 rounded-lg bg-[#F6EFE3] border border-[#D4BFA2] text-sm"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-[#695441] text-[#F6EFE3] text-xs font-medium"
+                >
+                  Submit for Approval
+                </button>
+              </form>
+            )}
+
+            {productReviews.length === 0 ? (
+              <p className="text-sm text-[#796750]">
+                No verified reviews for this piece yet. Genuine reviews approved by Tara Imitation Jewelry will appear here.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {productReviews.map((rev) => (
+                  <div key={rev.id} className="p-3.5 rounded-xl bg-[#EDE2CF] border border-[#E4D4BC]">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-semibold text-[#49392C]">{rev.customerName}</span>
+                      <div className="flex items-center gap-0.5 text-[#C3A477]">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5" fill={i < rev.rating ? '#C3A477' : 'none'} color="#B89A69" />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-[#5A4738]">{rev.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Part 18.7 – Related Products */}
+      {relatedProducts.length > 0 && (
+        <section className="mt-14 pt-10 border-t border-[#DCCBB1]">
+          <div className="mb-6">
+            <p className="text-xs tracking-[0.18em] text-[#8C6A34]">You May Also Admire</p>
+            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#49392C]">
+              Related Designs
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {relatedProducts.map((rel) => (
+              <ProductCard key={rel.id} product={rel} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Full-Screen Zoom Lightbox */}
+      {lightboxOpen && activeSlot?.kind === 'image' && activeSlot?.url && (
+        <div
+          className="fixed inset-0 z-50 bg-[#241B15]/92 flex flex-col items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full Image Preview"
+        >
+          <div className="w-full max-w-4xl flex items-center justify-between text-[#F6EFE3] mb-3">
+            <span className="text-xs sm:text-sm font-medium">{activeSlot.label}</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setZoomScale((z) => (z === 1 ? 1.85 : 1))}
+                className="px-3 py-1 rounded-lg bg-[#695441] text-xs font-medium"
+              >
+                {zoomScale === 1 ? 'Zoom In' : 'Reset Zoom'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setZoomScale(1);
+                }}
+                aria-label="Close full screen preview"
+                className="w-9 h-9 rounded-full bg-[#695441] flex items-center justify-center"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="max-w-4xl max-h-[82vh] overflow-auto rounded-xl border border-[#C3A477]/40 bg-[#1B1410]">
+            <img
+              src={activeSlot.url}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              style={{ transform: `scale(${zoomScale})`, transformOrigin: 'center center' }}
+              className="max-h-[80vh] w-auto object-contain transition-transform duration-300 cursor-zoom-in"
+              onClick={() => setZoomScale((z) => (z === 1 ? 1.85 : 1))}
+            />
+          </div>
+        </div>
+      )}
+    </main>
+  );
+};
