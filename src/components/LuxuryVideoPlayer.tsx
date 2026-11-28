@@ -185,7 +185,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full aspect-video bg-[#1A1410] overflow-hidden select-none ${className}`}
+      className={`relative w-full aspect-video bg-[#220912] overflow-hidden select-none ${className}`}
     >
       {shouldLoad ? (
         <video
@@ -224,7 +224,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
             setIsPlaying(false);
             setHasError(true);
           }}
-          className="w-full h-full object-contain bg-[#1A1410]"
+          className="w-full h-full object-contain bg-[#220912]"
         >
           <source src={src} type="video/mp4" />
           Your browser does not support HTML5 MP4 video playback.
@@ -235,16 +235,16 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
           alt={title || 'Tara Imitation Jewelry film preview'}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain bg-[#1A1410]"
+          className="w-full h-full object-contain bg-[#220912]"
         />
       ) : (
-        <div className="w-full h-full bg-[#1A1410]" />
+        <div className="w-full h-full bg-[#220912]" />
       )}
 
       {/* Buffering Indicator */}
       {isLoading && !hasError && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1A1410]/25">
-          <span className="w-10 h-10 rounded-full bg-[#49392C]/80 text-[#F6EFE3] flex items-center justify-center shadow-md">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#35101D]/30">
+          <span className="w-10 h-10 rounded-full bg-[#481322]/85 text-[#D8B66A] flex items-center justify-center shadow-md border border-[#D8B66A]/40">
             <Loader2 className="w-5 h-5 animate-spin" />
           </span>
         </div>
@@ -256,19 +256,19 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
           type="button"
           onClick={togglePlay}
           aria-label={`Play ${title || 'video'}`}
-          className="absolute inset-0 flex items-center justify-center bg-[#1A1410]/30 hover:bg-[#1A1410]/20 transition-colors"
+          className="absolute inset-0 flex items-center justify-center bg-[#35101D]/30 hover:bg-[#35101D]/20 transition-colors"
         >
           <span
             className={`${
               compact ? 'w-11 h-11' : 'w-14 h-14'
-            } rounded-full bg-[#49392C]/85 border border-[#C3A477] text-[#F6EFE3] flex items-center justify-center shadow-lg hover:scale-105 transition-transform`}
+            } rounded-full bg-[#481322]/90 border border-[#D8B66A] text-[#FFF8F0] flex items-center justify-center shadow-lg hover:scale-105 transition-transform`}
           >
             <Play className={`${compact ? 'w-4 h-4' : 'w-6 h-6'} fill-current ml-0.5`} />
           </span>
         </button>
       )}
 
-      {/* Quick Top-Right Play/Pause & Mute Pills (clear of native bottom scrubber) */}
+      {/* Quick Top-Right Play/Pause & Mute Controls (clear of native bottom scrubber) */}
       {shouldLoad && !hasError && (
         <div
           className={`absolute ${
@@ -281,16 +281,16 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
             aria-label={isPlaying ? 'Pause video' : 'Play video'}
             className={`${
               compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1.5 text-[11px]'
-            } rounded-full bg-[#49392C]/80 text-[#F6EFE3] hover:bg-[#49392C] font-medium inline-flex items-center gap-1 backdrop-blur-xs border border-[#C3A477]/35 transition-colors`}
+            } rounded-full bg-[#481322]/85 text-[#FFF8F0] hover:bg-[#35101D] font-medium inline-flex items-center gap-1 backdrop-blur-xs border border-[#D8B66A]/45 transition-colors`}
           >
             {isPlaying ? (
               <>
-                <Pause className="w-3 h-3" />
+                <Pause className="w-3 h-3 text-[#D8B66A]" />
                 {!compact && <span>Pause</span>}
               </>
             ) : (
               <>
-                <Play className="w-3 h-3 fill-current" />
+                <Play className="w-3 h-3 fill-current text-[#D8B66A]" />
                 {!compact && <span>Play</span>}
               </>
             )}
@@ -302,7 +302,7 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
             aria-label={isMuted ? 'Unmute video' : 'Mute video'}
             className={`${
               compact ? 'w-6 h-6' : 'w-7 h-7'
-            } rounded-full bg-[#49392C]/80 text-[#F6EFE3] hover:bg-[#49392C] flex items-center justify-center backdrop-blur-xs border border-[#C3A477]/35 transition-colors`}
+            } rounded-full bg-[#481322]/85 text-[#D8B66A] hover:bg-[#35101D] hover:text-[#FFF8F0] flex items-center justify-center backdrop-blur-xs border border-[#D8B66A]/45 transition-colors`}
           >
             {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
           </button>
@@ -311,17 +311,17 @@ export const LuxuryVideoPlayer: React.FC<LuxuryVideoPlayerProps> = ({
 
       {/* Explicit Error Recovery State */}
       {hasError && (
-        <div className="absolute inset-0 z-20 bg-[#241B15]/92 flex flex-col items-center justify-center p-4 text-center text-[#F6EFE3]">
-          <p className="font-serif text-base sm:text-lg text-[#F6EFE3]">
+        <div className="absolute inset-0 z-20 bg-[#35101D]/92 flex flex-col items-center justify-center p-4 text-center text-[#FFF8F0]">
+          <p className="font-serif text-base sm:text-lg text-[#FFF8F0]">
             Unable to load video stream
           </p>
-          <p className="text-xs text-[#EDE2CF]/75 mt-1 max-w-xs">
+          <p className="text-xs text-[#F1DDE0]/80 mt-1 max-w-xs">
             Please check your connection and tap retry to play this jewellery film.
           </p>
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-3 px-4 py-1.5 rounded-lg bg-[#C3A477] text-[#2B2017] text-xs font-semibold hover:bg-[#D1B58A] inline-flex items-center gap-1.5 transition-colors"
+            className="mt-3 px-4 py-1.5 rounded-lg bg-[#D8B66A] text-[#481322] text-xs font-semibold hover:bg-[#B99146] inline-flex items-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Retry Video</span>

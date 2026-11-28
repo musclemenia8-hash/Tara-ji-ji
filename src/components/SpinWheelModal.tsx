@@ -3,11 +3,11 @@ import { Check, Copy, Gift, Sparkles, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 const WHEEL_SEGMENTS = [
-  { label: '5% OFF', sub: 'Privilege', fill: '#E4D4BC', text: '#49392C' },
-  { label: 'Try Again', sub: 'One More Turn', fill: '#F6EFE3', text: '#796750' },
-  { label: '7% OFF', sub: 'Privilege', fill: '#D5BA8A', text: '#49392C' },
-  { label: 'No Discount', sub: 'This Time', fill: '#F1E8D9', text: '#796750' },
-  { label: '10% OFF', sub: 'Grand Privilege', fill: '#C3A477', text: '#49392C' },
+  { label: '5% OFF', sub: 'Privilege', fill: '#6B1F35', text: '#FFF8F0' },
+  { label: 'Try Again', sub: 'One More Turn', fill: '#F8F0E7', text: '#481322' },
+  { label: '7% OFF', sub: 'Privilege', fill: '#D8B66A', text: '#481322' },
+  { label: 'No Discount', sub: 'This Time', fill: '#F1DDE0', text: '#481322' },
+  { label: '10% OFF', sub: 'Grand Privilege', fill: '#481322', text: '#E7CB8D' },
 ];
 
 export const SpinWheelModal: React.FC = () => {
@@ -107,15 +107,15 @@ export const SpinWheelModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Spin and Win Privilege Wheel">
       <div
-        className="fixed inset-0 bg-[#49392C]/55 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#220912]/70 backdrop-blur-[2px]"
         onClick={() => !spinning && setSpinWheelOpen(false)}
       />
 
-      <div className="relative z-10 w-full max-w-md bg-[#F6EFE3] border border-[#C3A477]/60 rounded-2xl shadow-2xl overflow-hidden">
-        <div className="px-6 py-4 bg-[#F1E8D9] border-b border-[#DCCBB1] flex items-center justify-between">
+      <div className="relative z-10 w-full max-w-md bg-[#F8F0E7] border border-[#D8B66A]/65 rounded-2xl shadow-2xl overflow-hidden">
+        <div className="px-6 py-4 bg-[#481322] border-b border-[#D8B66A]/35 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Gift className="w-5 h-5 text-[#8C6A34]" />
-            <h2 className="font-serif text-xl font-semibold text-[#49392C]">
+            <Gift className="w-5 h-5 text-[#D8B66A]" />
+            <h2 className="font-serif text-xl font-semibold text-[#FFF8F0]">
               Tara Privilege Wheel
             </h2>
           </div>
@@ -124,29 +124,29 @@ export const SpinWheelModal: React.FC = () => {
             disabled={spinning}
             onClick={() => setSpinWheelOpen(false)}
             aria-label="Close wheel"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#49392C] hover:bg-[#E4D4BC] disabled:opacity-40"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#D8B66A] hover:bg-[#6B1F35] hover:text-[#FFF8F0] disabled:opacity-40 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-6 flex flex-col items-center text-center">
-          <p className="text-xs sm:text-sm text-[#796750] mb-5 max-w-xs">
+          <p className="text-xs sm:text-sm text-[#59443D] mb-5 max-w-xs">
             Spin once as our guest for a single-use privilege coupon of 5%, 7%, or 10% off your order.
           </p>
 
-          {/* Champagne Gold Wheel */}
+          {/* Royal Burgundy & Antique Champagne Gold Wheel */}
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 mb-5">
             {/* Elegant Top Pointer */}
             <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20">
               <svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true">
-                <path d="M12 27L2 6C2 3 6 1 12 1C18 1 22 3 22 6L12 27Z" fill="#695441" stroke="#F6EFE3" strokeWidth="1.5" />
-                <circle cx="12" cy="7" r="2.5" fill="#C3A477" />
+                <path d="M12 27L2 6C2 3 6 1 12 1C18 1 22 3 22 6L12 27Z" fill="#481322" stroke="#D8B66A" strokeWidth="1.8" />
+                <circle cx="12" cy="7" r="2.5" fill="#D8B66A" />
               </svg>
             </div>
 
             <div
-              className="w-full h-full rounded-full p-1.5 bg-gradient-to-br from-[#D4B47B] via-[#C3A477] to-[#8C6A34] shadow-lg"
+              className="w-full h-full rounded-full p-1.5 bg-gradient-to-br from-[#E7CB8D] via-[#D8B66A] to-[#B99146] shadow-[0_12px_30px_rgba(72,19,34,0.3)]"
               style={{
                 transform: `rotate(${rotation}deg)`,
                 transition: spinning ? 'transform 4.1s cubic-bezier(0.12, 0.82, 0.14, 1)' : 'none',
@@ -165,7 +165,7 @@ export const SpinWheelModal: React.FC = () => {
 
                   return (
                     <g key={seg.label}>
-                      <path d={d} fill={seg.fill} stroke="#B89A69" strokeWidth="1.2" />
+                      <path d={d} fill={seg.fill} stroke="#D8B66A" strokeWidth="1.2" />
                       <g transform={`translate(${textPos.x}, ${textPos.y}) rotate(${midAngle})`}>
                         <text
                           textAnchor="middle"
@@ -173,7 +173,7 @@ export const SpinWheelModal: React.FC = () => {
                           fill={seg.text}
                           fontSize="11.5"
                           fontWeight="700"
-                          fontFamily="Plus Jakarta Sans, sans-serif"
+                          fontFamily="Manrope, sans-serif"
                         >
                           {seg.label}
                         </text>
@@ -183,8 +183,8 @@ export const SpinWheelModal: React.FC = () => {
                           dominantBaseline="middle"
                           fill={seg.text}
                           fontSize="7.5"
-                          opacity="0.8"
-                          fontFamily="Plus Jakarta Sans, sans-serif"
+                          opacity="0.85"
+                          fontFamily="Manrope, sans-serif"
                         >
                           {seg.sub}
                         </text>
@@ -193,13 +193,13 @@ export const SpinWheelModal: React.FC = () => {
                   );
                 })}
                 {/* Center Medallion */}
-                <circle cx="120" cy="120" r="22" fill="#695441" stroke="#F6EFE3" strokeWidth="2.5" />
+                <circle cx="120" cy="120" r="23" fill="#481322" stroke="#D8B66A" strokeWidth="2.5" />
                 <text
                   x="120"
                   y="121"
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill="#F6EFE3"
+                  fill="#D8B66A"
                   fontSize="13"
                   fontWeight="600"
                   fontFamily="Cormorant Garamond, serif"
@@ -211,28 +211,28 @@ export const SpinWheelModal: React.FC = () => {
           </div>
 
           {/* Feedback / Result */}
-          {errorMsg && <p className="text-xs text-[#7D3B2E] mb-3">{errorMsg}</p>}
+          {errorMsg && <p className="text-xs text-[#8A1C2E] font-medium mb-3">{errorMsg}</p>}
           {resultMsg && (
-            <p className="text-sm font-medium text-[#49392C] mb-3 leading-snug">{resultMsg}</p>
+            <p className="text-sm font-semibold text-[#481322] mb-3 leading-snug">{resultMsg}</p>
           )}
 
           {/* Winning Coupon Box */}
           {(wonCode || (!canSpin && latestCoupon)) && (
-            <div className="w-full p-3.5 rounded-xl bg-[#EDE2CF] border border-[#C3A477] mb-4 flex items-center justify-between gap-2">
+            <div className="w-full p-3.5 rounded-xl bg-[#FFF8F0] border border-[#D8B66A] mb-4 flex items-center justify-between gap-2">
               <div className="text-left">
-                <p className="text-[11px] text-[#796750]">
+                <p className="text-[11px] text-[#59443D]">
                   {(wonPercent || latestCoupon?.discountPercent)}% OFF Single-Use Code
                 </p>
-                <p className="font-mono text-sm font-bold tracking-wider text-[#49392C]">
+                <p className="font-mono text-sm font-bold tracking-wider text-[#6B1F35]">
                   {wonCode || latestCoupon?.code}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleCopy(wonCode || latestCoupon!.code)}
-                className="px-3 py-1.5 rounded-lg bg-[#695441] text-[#F6EFE3] text-xs font-medium flex items-center gap-1.5 hover:bg-[#554233] transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#481322] text-[#FFF8F0] border border-[#D8B66A]/65 text-xs font-semibold flex items-center gap-1.5 hover:bg-[#35101D] transition-colors"
               >
-                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#D8B66A]" /> : <Copy className="w-3.5 h-3.5 text-[#D8B66A]" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
@@ -244,9 +244,9 @@ export const SpinWheelModal: React.FC = () => {
               type="button"
               disabled={spinning}
               onClick={() => void handleSpin()}
-              className="w-full py-3 rounded-xl bg-[#695441] text-[#F6EFE3] text-sm font-semibold hover:bg-[#554233] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#D8B66A] text-[#481322] text-sm font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] disabled:opacity-60 transition-colors flex items-center justify-center gap-2 shadow-sm"
             >
-              <Sparkles className="w-4 h-4 text-[#C3A477]" />
+              <Sparkles className="w-4 h-4" />
               <span>{spinning ? 'Spinning...' : 'Spin the Wheel'}</span>
             </button>
           ) : (
@@ -256,7 +256,7 @@ export const SpinWheelModal: React.FC = () => {
                 setSpinWheelOpen(false);
                 navigate('/coupons');
               }}
-              className="w-full py-3 rounded-xl border border-[#695441] text-[#695441] text-sm font-semibold hover:bg-[#E4D4BC]/80 transition-colors"
+              className="w-full py-3 rounded-xl bg-[#481322] text-[#FFF8F0] border border-[#D8B66A] text-sm font-semibold hover:bg-[#35101D] transition-colors"
             >
               View My Saved Coupons
             </button>

@@ -35,61 +35,61 @@ export const CategoryPage: React.FC<{ categoryId?: string; mode?: 'category' | '
   }, [category, mode]);
 
   return (
-    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
-      <nav aria-label="Breadcrumb" className="text-xs text-[#796750] mb-5 flex items-center gap-2">
-        <button type="button" onClick={() => navigate('/')} className="hover:text-[#49392C]">
+    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-7 sm:py-11">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#E8C9CE] mb-5 flex items-center gap-2">
+        <button type="button" onClick={() => navigate('/')} className="hover:text-[#D8B66A] transition-colors">
           Home
         </button>
         <span aria-hidden="true">/</span>
-        <span className="text-[#49392C] font-medium">
+        <span className="text-[#FFF8F0] font-semibold">
           {mode === 'new-arrivals' ? 'New Arrivals' : category?.name || 'Collection'}
         </span>
       </nav>
 
-      <div className="mb-8 pb-6 border-b border-[#DCCBB1] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="mb-8 pb-6 border-b border-[#D8B66A]/35 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           {category && (
-            <p className="text-xs tracking-[0.18em] text-[#8C6A34] font-medium tabular-nums">
+            <p className="text-xs tracking-[0.22em] text-[#D8B66A] font-semibold uppercase tabular-nums">
               {category.code}
             </p>
           )}
-          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#49392C]">
+          <h1 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold text-[#FFF8F0]">
             {mode === 'new-arrivals' ? 'New Arrivals' : category?.name || 'Collection Not Found'}
           </h1>
           {category?.description && (
-            <p className="mt-2 text-sm text-[#796750] max-w-2xl">{category.description}</p>
+            <p className="mt-2.5 text-sm text-[#F1DDE0] max-w-2xl leading-relaxed">{category.description}</p>
           )}
         </div>
-        <p className="text-xs text-[#796750] tabular-nums shrink-0">
+        <p className="text-xs font-semibold text-[#E7CB8D] tabular-nums shrink-0">
           {items.length} design{items.length === 1 ? '' : 's'}
         </p>
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl bg-[#F6EFE3] border border-[#DCCBB1] p-12 text-center">
-          <p className="font-serif text-2xl text-[#49392C]">No designs found in this collection</p>
+        <div className="rounded-2xl bg-[#F8F0E7] border border-[#D8B66A]/55 p-12 text-center shadow-[0_12px_32px_rgba(24,5,11,0.3)]">
+          <p className="font-serif text-2xl font-semibold text-[#481322]">No designs found in this collection</p>
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mt-5 px-6 py-2.5 rounded-lg bg-[#695441] text-[#F6EFE3] text-sm font-medium"
+            className="mt-5 px-6 py-2.5 rounded-lg bg-[#D8B66A] text-[#481322] text-sm font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
           >
             Browse All Collections
           </button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
             {items.slice(0, visibleCount).map((prod) => (
               <ProductCard key={prod.id} product={prod} />
             ))}
           </div>
 
           {items.length > visibleCount && (
-            <div className="mt-8 text-center">
+            <div className="mt-9 text-center">
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 6)}
-                className="px-7 py-2.5 rounded-lg bg-[#695441] text-[#F6EFE3] text-sm font-medium hover:bg-[#554233] transition-colors"
+                className="px-7 py-3 rounded-lg bg-[#D8B66A] text-[#481322] text-sm font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors shadow-sm"
               >
                 Load More Designs
               </button>

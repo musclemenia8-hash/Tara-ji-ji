@@ -15,7 +15,7 @@ export const BrandLogoMark: React.FC<{
   if (logoUrl) {
     return (
       <div
-        className={`${dim} rounded-full overflow-hidden shrink-0 bg-[#F6EFE3] ring-1 ring-[#C3A477]/70 shadow-xs flex items-center justify-center`}
+        className={`${dim} rounded-full overflow-hidden shrink-0 bg-[#FFF8F0] ring-1 ring-[#D8B66A]/85 shadow-sm flex items-center justify-center`}
       >
         <img
           src={logoUrl}
@@ -30,10 +30,10 @@ export const BrandLogoMark: React.FC<{
   // Fallback circular monogram only if no logoUrl is configured
   return (
     <div
-      className={`${dim} rounded-full shrink-0 border border-[#C3A477] bg-gradient-to-br from-[#F6EFE3] to-[#E4D4BC] flex items-center justify-center shadow-[inset_0_0_0_2px_rgba(195,164,119,0.28)]`}
+      className={`${dim} rounded-full shrink-0 border border-[#D8B66A] bg-gradient-to-br from-[#FFF8F0] to-[#F8F0E7] flex items-center justify-center shadow-[inset_0_0_0_2px_rgba(216,182,106,0.3)]`}
       aria-label="Tara Imitation Jewelry Monogram"
     >
-      <span className="font-serif text-base sm:text-lg font-semibold tracking-wider text-[#695441] leading-none">
+      <span className="font-serif text-base sm:text-lg font-semibold tracking-wider text-[#6B1F35] leading-none">
         T
       </span>
     </div>

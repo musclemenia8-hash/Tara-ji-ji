@@ -24,7 +24,7 @@ export const PromoBanner: React.FC<{ slotIndex: 1 | 2 | 3 }> = ({ slotIndex }) =
         <button
           type="button"
           onClick={handleClick}
-          className="w-full block rounded-2xl overflow-hidden border border-[#DCCBB1] bg-[#F6EFE3] hover:border-[#C3A477] transition-colors focus-visible:outline-2 focus-visible:outline-[#C3A477]"
+          className="w-full block rounded-2xl overflow-hidden border border-[#D8B66A]/55 bg-[#481322] hover:border-[#D8B66A] transition-colors shadow-[0_14px_34px_rgba(28,5,13,0.34)] focus-visible:outline-2 focus-visible:outline-[#D8B66A]"
           aria-label={banner.title || `Promotional Banner ${slotIndex}`}
         >
           <img
@@ -39,39 +39,45 @@ export const PromoBanner: React.FC<{ slotIndex: 1 | 2 | 3 }> = ({ slotIndex }) =
     );
   }
 
-  // Tasteful brand-palette editorial banner until owner uploads custom discount artwork (no invented offers/prices)
-  const paletteStyle =
-    slotIndex === 1
-      ? 'from-[#F1E8D9] via-[#E4D4BC] to-[#F1E8D9] text-[#49392C]'
-      : slotIndex === 2
-        ? 'from-[#5D4938] via-[#49392C] to-[#5D4938] text-[#F6EFE3]'
-        : 'from-[#F6EFE3] via-[#F1E8D9] to-[#E4D4BC] text-[#49392C]';
+  // Three distinct contrasting brand-palette editorial banners so every section creates visual rhythm
+  const isBlushSurface = slotIndex === 2;
+  const isDeepSurface = slotIndex === 3;
 
-  const isDark = slotIndex === 2;
+  const containerStyle = isBlushSurface
+    ? 'from-[#F1DDE0] via-[#F8F0E7] to-[#E8C9CE] border-[#D8B66A]/65 text-[#481322]'
+    : isDeepSurface
+      ? 'from-[#35101D] via-[#481322] to-[#59182C] border-[#D8B66A]/50 text-[#FFF8F0]'
+      : 'from-[#7A3048] via-[#6B1F35] to-[#481322] border-[#D8B66A]/55 text-[#FFF8F0]';
+
+  const eyebrowClass = isBlushSurface ? 'text-[#6B1F35]' : 'text-[#D8B66A]';
+  const bodyClass = isBlushSurface ? 'text-[#3B2923]' : 'text-[#F1DDE0]';
+
+  // Strategic three-tier button usage across slots: Slot 1 Primary Gold, Slot 2 Dark Luxury, Slot 3 Secondary Ivory
+  const buttonClass = isBlushSurface
+    ? 'bg-[#481322] text-[#FFF8F0] border border-[#D8B66A] hover:bg-[#35101D]'
+    : isDeepSurface
+      ? 'bg-[#F8F0E7] text-[#6B1F35] hover:bg-[#E8C9CE]'
+      : 'bg-[#D8B66A] text-[#481322] hover:bg-[#B99146] hover:text-[#FFF8F0]';
 
   return (
-    <section className="max-w-7xl mx-auto px-3 sm:px-6 my-8 sm:my-12">
+    <section className="max-w-7xl mx-auto px-3 sm:px-6 my-9 sm:my-13">
       <div
-        className={`rounded-2xl border shadow-[0_6px_22px_rgba(73,57,44,0.06)] ${
-          isDark ? 'border-[#C3A477]/45' : 'border-[#DCCBB1]'
-        } bg-gradient-to-r ${paletteStyle} px-6 py-7 sm:px-10 sm:py-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5`}
+        className={`relative overflow-hidden rounded-2xl border shadow-[0_14px_36px_rgba(28,5,13,0.34)] bg-gradient-to-r ${containerStyle} px-6 py-8 sm:px-11 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}
       >
-        <div className="max-w-2xl">
-          <p
-            className={`text-[11px] font-medium tracking-[0.18em] ${
-              isDark ? 'text-[#C3A477]' : 'text-[#8C6A34]'
-            }`}
-          >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full blur-3xl ${
+            isBlushSurface ? 'bg-[#D8B66A]/20' : 'bg-[#D8B66A]/12'
+          }`}
+        />
+        <div className="relative z-10 max-w-2xl">
+          <p className={`text-[11px] font-semibold tracking-[0.22em] uppercase ${eyebrowClass}`}>
             Tara Imitation Jewelry
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold leading-tight">
+          <h2 className="mt-2 font-editorial text-2xl sm:text-[32px] font-semibold leading-tight">
             {banner?.title || 'Handcrafted Heritage Collections'}
           </h2>
-          <p
-            className={`mt-2 text-sm leading-relaxed ${
-              isDark ? 'text-[#EDE2CF]/90' : 'text-[#796750]'
-            }`}
-          >
+          <p className={`mt-2.5 text-sm sm:text-[15px] leading-relaxed ${bodyClass}`}>
             {banner?.subtitle || 'Curated designs crafted for weddings, festivities, and cherished moments.'}
           </p>
         </div>
@@ -79,11 +85,7 @@ export const PromoBanner: React.FC<{ slotIndex: 1 | 2 | 3 }> = ({ slotIndex }) =
         <button
           type="button"
           onClick={handleClick}
-          className={`px-5 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2 transition-colors shrink-0 ${
-            isDark
-              ? 'bg-[#C3A477] text-[#49392C] hover:bg-[#D1B589]'
-              : 'bg-[#695441] text-[#F6EFE3] hover:bg-[#49392C]'
-          }`}
+          className={`relative z-10 px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center gap-2 transition-colors shrink-0 shadow-sm ${buttonClass}`}
         >
           <span>Discover Now</span>
           <ArrowRight className="w-4 h-4" />

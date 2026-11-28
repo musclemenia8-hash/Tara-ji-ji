@@ -168,7 +168,7 @@ export const AdminDashboardPage: React.FC = () => {
   // --- Auth Gate ---
   if (!authReady) {
     return (
-      <main className="max-w-xl mx-auto px-4 py-20 text-center text-sm text-[#796750]">
+      <main className="max-w-xl mx-auto px-4 py-20 text-center text-sm text-[#F1DDE0]">
         Verifying owner session...
       </main>
     );
@@ -177,22 +177,22 @@ export const AdminDashboardPage: React.FC = () => {
   if (!user || !isAdmin) {
     return (
       <main className="max-w-lg mx-auto px-4 py-16">
-        <div className="rounded-2xl bg-[#F6EFE3] border border-[#C3A477]/60 p-7 sm:p-9 text-center space-y-5">
-          <div className="w-14 h-14 mx-auto rounded-full bg-[#F1E8D9] border border-[#C3A477] flex items-center justify-center text-[#695441]">
+        <div className="rounded-2xl bg-[#F8F0E7] border border-[#D8B66A]/65 p-7 sm:p-9 text-center space-y-5 shadow-[0_18px_42px_rgba(24,5,11,0.38)]">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#F1DDE0] border border-[#D8B66A] flex items-center justify-center text-[#6B1F35]">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <div>
-            <p className="text-xs tracking-[0.18em] text-[#8C6A34]">Owner Access Only</p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#49392C]">
+            <p className="text-xs tracking-[0.2em] text-[#6B1F35] font-semibold uppercase">Owner Access Only</p>
+            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#481322]">
               Admin Dashboard
             </h1>
-            <p className="mt-2 text-sm text-[#796750] leading-relaxed">
+            <p className="mt-2 text-sm text-[#59443D] leading-relaxed">
               Sign in with your authorized Google owner account to manage Tara Imitation Jewelry products, pricing, categories, media uploads, coupons, and reviews.
             </p>
           </div>
 
           {user && !isAdmin && (
-            <div className="p-3.5 rounded-xl bg-[#F1E8D9] border border-[#B0614E] text-xs text-[#7D3B2E]">
+            <div className="p-3.5 rounded-xl bg-[#F1DDE0] border border-[#6B1F35]/40 text-xs text-[#6B1F35]">
               Signed in as <strong>{user.email}</strong>, which does not have owner admin privileges. Please sign in with the authorized owner Google account.
             </div>
           )}
@@ -201,7 +201,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void signInWithGoogle()}
-              className="w-full py-3 rounded-xl bg-[#695441] text-[#F6EFE3] text-sm font-semibold hover:bg-[#554233] transition-colors"
+              className="w-full py-3 rounded-xl bg-[#D8B66A] text-[#481322] text-sm font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
             >
               Sign in with Google
             </button>
@@ -209,7 +209,7 @@ export const AdminDashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void signOutUser()}
-                className="w-full py-2.5 rounded-xl border border-[#DCCBB1] text-xs font-medium text-[#796750]"
+                className="w-full py-2.5 rounded-xl bg-[#FFF8F0] border border-[#6B1F35]/35 text-xs font-semibold text-[#6B1F35] hover:bg-[#E8C9CE]"
               >
                 Sign Out
               </button>
@@ -386,12 +386,12 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <main className="max-w-7xl mx-auto px-3 sm:px-6 py-7 sm:py-10 space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#DCCBB1]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D8B66A]/35">
         <div>
-          <p className="text-xs tracking-[0.18em] text-[#8C6A34]">Owner Console · {user.email}</p>
-          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#49392C]">
+          <p className="text-xs tracking-[0.2em] text-[#D8B66A] font-semibold uppercase">Owner Console · {user.email}</p>
+          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#FFF8F0]">
             Tara Imitation Jewelry Admin
           </h1>
         </div>
@@ -401,7 +401,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void seedInitialCatalogToFirestore()}
-              className="px-4 py-2 rounded-lg bg-[#C3A477] text-[#49392C] text-xs font-semibold hover:bg-[#B49464] inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-[#D8B66A] text-[#481322] text-xs font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] inline-flex items-center gap-1.5 transition-colors"
             >
               <Database className="w-3.5 h-3.5" />
               <span>Sync 25 Products to Firestore</span>
@@ -410,23 +410,25 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void syncLatestBrandAssetsToFirestore()}
-              className="px-4 py-2 rounded-lg bg-[#E4D4BC] border border-[#C3A477] text-[#49392C] text-xs font-semibold hover:bg-[#DAC6A8] inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-[#D8B66A] text-[#481322] text-xs font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] inline-flex items-center gap-1.5 transition-colors"
             >
-              <Database className="w-3.5 h-3.5 text-[#695441]" />
+              <Database className="w-3.5 h-3.5" />
               <span>Sync Prices, New Products &amp; Media</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => void signOutUser()}
-            className="px-4 py-2 rounded-lg border border-[#DCCBB1] bg-[#F6EFE3] text-xs font-medium text-[#49392C] hover:bg-[#E4D4BC] inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg border border-[#D8B66A]/65 bg-[#481322] text-xs font-semibold text-[#FFF8F0] hover:bg-[#35101D] inline-flex items-center gap-1.5 transition-colors"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-3.5 h-3.5 text-[#D8B66A]" />
             <span>Sign Out</span>
           </button>
         </div>
       </div>
 
+      {/* Champagne Ivory Workspace Container for High-Contrast Admin Editing */}
+      <div className="rounded-2xl bg-[#F8F0E7] text-[#3B2923] border border-[#D8B66A]/55 p-4 sm:p-6 shadow-[0_16px_42px_rgba(24,5,11,0.35)] space-y-6">
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         {(
@@ -1623,6 +1625,7 @@ export const AdminDashboardPage: React.FC = () => {
           </section>
         </div>
       )}
+      </div>
     </main>
   );
 };

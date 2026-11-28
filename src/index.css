@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
 @theme {
+  /* Luxury Editorial Typography System */
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Luxury Ghee-Colour Inspired Warm Beige Palette (~10% richer warm beige canvas) */
-  --color-beige: #DCCDB4;
-  --color-secondary-beige: #E5D8C1;
-  --color-ivory: #F6EFE3;
-  --color-nav-beige: #E4D4BC;
-  --color-sand: #E6D7C0;
-  --color-champagne: #C3A477;
-  --color-muted-gold: #B49464;
-  --color-taupe: #695441;
-  --color-espresso: #49392C;
-  --color-muted-brown: #796750;
-  --color-soft-border: #DCCBB1;
+  /* Royal Burgundy – Vibrant Luxury Master Color Palette */
+  --color-royal-burgundy: #6B1F35;
+  --color-deep-burgundy: #481322;
+  --color-wine-burgundy: #7A3048;
+  --color-dark-wine: #35101D;
+
+  --color-champagne-ivory: #F8F0E7;
+  --color-warm-ivory: #FFF8F0;
+  --color-soft-rose: #F1DDE0;
+  --color-dusty-blush: #E8C9CE;
+
+  --color-antique-gold: #D8B66A;
+  --color-warm-gold: #B99146;
+  --color-soft-gold: #E7CB8D;
+
+  --color-dark-chocolate: #3B2923;
+  --color-chocolate-body: #59443D;
 }
 
 @layer base {
   html {
-    background-color: #DCCDB4;
-    color: #49392C;
+    background-color: #6B1F35;
+    color: #FFF8F0;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
@@ -30,17 +38,24 @@
   }
 
   body {
-    background:
-      radial-gradient(circle at 14% 6%, rgba(180, 148, 100, 0.14), transparent 44%),
-      radial-gradient(circle at 86% 24%, rgba(229, 216, 195, 0.65), transparent 50%),
-      linear-gradient(180deg, #E1D3BC 0%, #DCCDB4 48%, #D7C7AC 100%);
-    color: #49392C;
+    background-color: #6B1F35;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(216, 182, 106, 0.10), transparent 38%),
+      radial-gradient(circle at 88% 22%, rgba(122, 48, 72, 0.52), transparent 46%),
+      radial-gradient(circle at 50% 62%, rgba(72, 19, 34, 0.35), transparent 55%),
+      linear-gradient(180deg, #5F1A2F 0%, #6B1F35 38%, #631C31 74%, #57172A 100%);
+    color: #FFF8F0;
     min-height: 100vh;
     overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
     text-wrap: balance;
   }
 
