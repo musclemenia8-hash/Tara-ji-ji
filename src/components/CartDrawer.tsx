@@ -76,22 +76,22 @@ export const CartDrawer: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
       <div
-        className="fixed inset-0 bg-[#220912]/65 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#2A201D]/60 backdrop-blur-[2px]"
         onClick={() => setCartDrawerOpen(false)}
       />
 
-      <aside className="relative z-10 w-full max-w-md h-full bg-[#F8F0E7] border-l border-[#D8B66A]/45 shadow-2xl flex flex-col">
-        {/* Header — Deep Burgundy */}
-        <div className="px-5 py-4 border-b border-[#D8B66A]/35 flex items-center justify-between bg-[#481322]">
+      <aside className="relative z-10 w-full max-w-md h-full bg-[#F8F0E7] border-l border-[#C98791]/45 shadow-2xl flex flex-col">
+        {/* Header — Deep Dusty Rose */}
+        <div className="px-5 py-4 border-b border-[#D8B66A]/40 flex items-center justify-between bg-[#AD707B]">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#D8B66A]" />
+            <ShoppingBag className="w-5 h-5 text-[#F3DADD]" />
             <h2 className="font-serif text-xl font-semibold text-[#FFF8F0]">Your Shopping Bag</h2>
           </div>
           <button
             type="button"
             onClick={() => setCartDrawerOpen(false)}
             aria-label="Close shopping bag"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#D8B66A] hover:bg-[#6B1F35] hover:text-[#FFF8F0] transition-colors"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#F3DADD] hover:bg-[#C98791] hover:text-[#FFF8F0] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -101,10 +101,10 @@ export const CartDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {enrichedItems.length === 0 ? (
             <div className="py-16 text-center">
-              <div className="w-14 h-14 mx-auto rounded-full bg-[#F1DDE0] border border-[#D8B66A]/45 flex items-center justify-center text-[#6B1F35] mb-4">
+              <div className="w-14 h-14 mx-auto rounded-full bg-[#F3DADD] border border-[#C98791] flex items-center justify-center text-[#AD707B] mb-4">
                 <ShoppingBag className="w-6 h-6" />
               </div>
-              <p className="font-serif text-xl font-semibold text-[#481322] mb-1">Your bag is currently empty</p>
+              <p className="font-serif text-xl font-semibold text-[#3B2923] mb-1">Your bag is currently empty</p>
               <p className="text-sm text-[#59443D] mb-6">
                 Explore our handcrafted Temple, Kundan, Polki, and bridal collections.
               </p>
@@ -112,9 +112,9 @@ export const CartDrawer: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setCartDrawerOpen(false);
-                  navigate('/');
+                  navigate('/products');
                 }}
-                className="px-6 py-2.5 rounded-lg bg-[#D8B66A] text-[#481322] text-sm font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
+                className="px-6 py-2.5 rounded-lg bg-[#C98791] text-[#FFF8F0] text-sm font-semibold hover:bg-[#AD707B] transition-colors"
               >
                 Continue Shopping
               </button>
@@ -147,7 +147,7 @@ export const CartDrawer: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => navigate(`/product/${product.id}`)}
-                          className="text-left text-sm font-semibold text-[#3B2923] hover:text-[#6B1F35] line-clamp-2 leading-snug"
+                          className="text-left text-sm font-semibold text-[#3B2923] hover:text-[#AD707B] line-clamp-2 leading-snug"
                         >
                           {product.name}
                         </button>
@@ -155,7 +155,7 @@ export const CartDrawer: React.FC = () => {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="text-[#59443D] hover:text-[#6B1F35] p-1 shrink-0"
+                          className="text-[#59443D] hover:text-[#AD707B] p-1 shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -164,15 +164,15 @@ export const CartDrawer: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between mt-2">
-                      <span className="text-sm font-bold text-[#6B1F35] tabular-nums">
+                      <span className="text-sm font-bold text-[#AD707B] tabular-nums">
                         {product.price !== null ? formatINR(product.price * item.quantity) : 'Price Coming Soon'}
                       </span>
-                      <div className="flex items-center border border-[#D8B66A]/60 rounded-lg bg-[#F8F0E7]">
+                      <div className="flex items-center border border-[#C98791]/55 rounded-lg bg-[#F8F0E7]">
                         <button
                           type="button"
                           onClick={() => updateCartQty(product.id, item.quantity - 1)}
                           aria-label="Decrease quantity"
-                          className="w-7 h-7 flex items-center justify-center text-[#481322] hover:bg-[#F1DDE0] rounded-l-lg"
+                          className="w-7 h-7 flex items-center justify-center text-[#3B2923] hover:bg-[#F3DADD] rounded-l-lg"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -183,7 +183,7 @@ export const CartDrawer: React.FC = () => {
                           type="button"
                           onClick={() => updateCartQty(product.id, item.quantity + 1)}
                           aria-label="Increase quantity"
-                          className="w-7 h-7 flex items-center justify-center text-[#481322] hover:bg-[#F1DDE0] rounded-r-lg"
+                          className="w-7 h-7 flex items-center justify-center text-[#3B2923] hover:bg-[#F3DADD] rounded-r-lg"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -198,13 +198,13 @@ export const CartDrawer: React.FC = () => {
 
         {/* Summary & Coupon */}
         {enrichedItems.length > 0 && (
-          <div className="p-5 border-t border-[#D8B66A]/40 bg-[#F1DDE0]/70 space-y-4">
+          <div className="p-5 border-t border-[#C98791]/35 bg-[#F3DADD]/55 space-y-4">
             {/* Apply Coupon */}
             <div>
               {appliedCoupon ? (
                 <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#FFF8F0] border border-[#D8B66A] text-xs">
-                  <div className="flex items-center gap-2 text-[#481322]">
-                    <Tag className="w-3.5 h-3.5 text-[#6B1F35]" />
+                  <div className="flex items-center gap-2 text-[#3B2923]">
+                    <Tag className="w-3.5 h-3.5 text-[#AD707B]" />
                     <span>
                       <strong>{appliedCoupon.code}</strong> ({appliedCoupon.discountPercent}% OFF applied)
                     </span>
@@ -212,7 +212,7 @@ export const CartDrawer: React.FC = () => {
                   <button
                     type="button"
                     onClick={removeAppliedCoupon}
-                    className="text-[#6B1F35] font-semibold underline hover:text-[#481322]"
+                    className="text-[#AD707B] font-semibold underline hover:text-[#3B2923]"
                   >
                     Remove
                   </button>
@@ -225,18 +225,18 @@ export const CartDrawer: React.FC = () => {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                       placeholder="Enter coupon code"
-                      className="flex-1 px-3 py-2 rounded-lg bg-[#FFF8F0] border border-[#D8B66A]/55 text-xs text-[#3B2923] placeholder:text-[#59443D]/70 focus:outline-none focus:border-[#6B1F35]"
+                      className="flex-1 px-3 py-2 rounded-lg bg-[#FFF8F0] border border-[#C98791]/55 text-xs text-[#3B2923] placeholder:text-[#59443D]/70 focus:outline-none focus:border-[#AD707B]"
                     />
                     <button
                       type="button"
                       disabled={applying || !couponInput.trim()}
                       onClick={() => void handleApply()}
-                      className="px-4 py-2 rounded-lg bg-[#481322] text-[#FFF8F0] border border-[#D8B66A]/65 text-xs font-semibold hover:bg-[#35101D] disabled:opacity-50 transition-colors"
+                      className="px-4 py-2 rounded-lg bg-[#AD707B] text-[#FFF8F0] border border-[#C98791]/65 text-xs font-semibold hover:bg-[#C98791] disabled:opacity-50 transition-colors"
                     >
                       {applying ? 'Checking...' : 'Apply'}
                     </button>
                   </div>
-                  {couponError && <p className="text-xs text-[#8A1C2E] font-medium">{couponError}</p>}
+                  {couponError && <p className="text-xs text-[#AD707B] font-medium">{couponError}</p>}
                   {availableGuestCoupons.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#59443D]">
                       <span>Your saved coupon:</span>
@@ -245,7 +245,7 @@ export const CartDrawer: React.FC = () => {
                           key={c.code}
                           type="button"
                           onClick={() => void handleApply(c.code)}
-                          className="underline font-semibold text-[#6B1F35] hover:text-[#481322]"
+                          className="underline font-semibold text-[#AD707B] hover:text-[#3B2923]"
                         >
                           {c.code} ({c.discountPercent}% OFF)
                         </button>
@@ -263,14 +263,14 @@ export const CartDrawer: React.FC = () => {
                 <span className="tabular-nums font-medium">{formatINR(subtotal)}</span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-[#6B1F35] font-semibold">
+                <div className="flex justify-between text-[#AD707B] font-semibold">
                   <span>Coupon Savings</span>
                   <span className="tabular-nums">− {formatINR(discountAmount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-base font-bold text-[#481322] pt-2 border-t border-[#D8B66A]/45">
+              <div className="flex justify-between text-base font-bold text-[#3B2923] pt-2 border-t border-[#C98791]/40">
                 <span>Total Amount</span>
-                <span className="tabular-nums text-[#6B1F35]">{formatINR(finalTotal)}</span>
+                <span className="tabular-nums text-[#AD707B]">{formatINR(finalTotal)}</span>
               </div>
             </div>
 
@@ -281,14 +281,14 @@ export const CartDrawer: React.FC = () => {
                   setCartDrawerOpen(false);
                   navigate('/cart');
                 }}
-                className="py-2.5 rounded-lg bg-[#FFF8F0] border border-[#6B1F35]/40 text-[#6B1F35] text-xs font-semibold hover:bg-[#E8C9CE] transition-colors"
+                className="py-2.5 rounded-lg bg-[#FFF8F0] border border-[#C98791] text-[#AD707B] text-xs font-semibold hover:bg-[#F3DADD] transition-colors"
               >
                 View Full Cart
               </button>
               <button
                 type="button"
                 onClick={() => startBuyNowCart()}
-                className="py-2.5 rounded-lg bg-[#D8B66A] text-[#481322] text-xs font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
+                className="py-2.5 rounded-lg bg-[#C98791] text-[#FFF8F0] text-xs font-bold hover:bg-[#AD707B] transition-colors"
               >
                 Proceed to Buy Now
               </button>

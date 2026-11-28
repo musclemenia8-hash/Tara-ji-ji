@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
   const igHandle = ((settings.instagramHandle || '').trim() || BRAND_CONTACT.instagramHandle).replace(/^@/, '');
 
   return (
-    <footer className="bg-[#481322] text-[#F8F0E7] border-t border-[#D8B66A]/40 mt-16">
+    <footer className="bg-[#F1DFC9] text-[#3B2923] border-t border-[#C98791]/35 mt-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Information */}
@@ -36,15 +36,15 @@ export const Footer: React.FC = () => {
             >
               <BrandLogoMark logoUrl={settings.logoUrl} size="lg" />
               <div className="leading-none">
-                <p className="font-serif text-2xl font-semibold tracking-[0.16em] text-[#D8B66A] group-hover:text-[#E7CB8D] transition-colors">
+                <p className="font-serif text-2xl font-semibold tracking-[0.16em] text-[#3B2923] group-hover:text-[#AD707B] transition-colors">
                   TARA
                 </p>
-                <p className="text-[10px] tracking-[0.22em] text-[#F1DDE0] mt-1">
+                <p className="text-[10px] tracking-[0.22em] text-[#59443D] mt-1">
                   IMITATION JEWELRY
                 </p>
               </div>
             </button>
-            <p className="text-sm text-[#F1DDE0]/90 leading-relaxed max-w-sm">
+            <p className="text-sm text-[#59443D] leading-relaxed max-w-sm">
               Handpicked Indian artificial and imitation jewellery crafted to bring timeless heritage,
               bridal grace, and refined metallic elegance to every celebration.
             </p>
@@ -55,25 +55,25 @@ export const Footer: React.FC = () => {
                 href={`https://www.facebook.com/${encodeURIComponent(fbHandle)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-[#F8F0E7] hover:text-[#E7CB8D] transition-colors"
+                className="flex items-center gap-2.5 text-[#3B2923] hover:text-[#AD707B] transition-colors"
               >
-                <Facebook className="w-4 h-4 text-[#D8B66A] shrink-0" />
+                <Facebook className="w-4 h-4 text-[#AD707B] shrink-0" />
                 <span>Facebook: {fbHandle}</span>
               </a>
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-[#F8F0E7] hover:text-[#E7CB8D] transition-colors"
+                className="flex items-center gap-2.5 text-[#3B2923] hover:text-[#AD707B] transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#D8B66A] shrink-0" />
+                <MessageCircle className="w-4 h-4 text-[#AD707B] shrink-0" />
                 <span className="tabular-nums">WhatsApp / Mobile: {settings.whatsappNumber || BRAND_CONTACT.whatsappNumber}</span>
               </a>
               <a
                 href={`mailto:${settings.email || BRAND_CONTACT.email}`}
-                className="flex items-center gap-2.5 text-[#F8F0E7] hover:text-[#E7CB8D] transition-colors"
+                className="flex items-center gap-2.5 text-[#3B2923] hover:text-[#AD707B] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#D8B66A] shrink-0" />
+                <Mail className="w-4 h-4 text-[#AD707B] shrink-0" />
                 <span>{settings.email || BRAND_CONTACT.email}</span>
               </a>
               <a
@@ -81,9 +81,9 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Follow @${igHandle} on Instagram`}
-                className="flex items-center gap-2.5 text-[#F8F0E7] hover:text-[#E7CB8D] transition-colors"
+                className="flex items-center gap-2.5 text-[#3B2923] hover:text-[#AD707B] transition-colors"
               >
-                <Instagram className="w-4 h-4 text-[#D8B66A] shrink-0" />
+                <Instagram className="w-4 h-4 text-[#AD707B] shrink-0" />
                 <span>Instagram: @{igHandle}</span>
               </a>
             </div>
@@ -91,11 +91,11 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className={footerVideo ? 'lg:col-span-2' : 'lg:col-span-3'}>
-            <h3 className="font-serif text-lg font-semibold text-[#D8B66A] mb-4">Quick Links</h3>
-            <ul className="space-y-2.5 text-sm text-[#F8F0E7]/90">
+            <h3 className="font-serif text-lg font-semibold text-[#3B2923] mb-4">Quick Links</h3>
+            <ul className="space-y-2.5 text-sm text-[#59443D]">
               {[
                 { label: 'Home', path: '/' },
-                { label: 'All Products', path: '/', hash: 'explore-all-products' },
+                { label: 'All Products', path: '/products' },
                 { label: 'Best Sellers', path: '/', hash: 'best-sellers' },
                 { label: 'Categories', path: '/', hash: 'shop-by-categories' },
                 { label: 'Wishlist', path: '/wishlist' },
@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
                         navigate(link.path);
                       }
                     }}
-                    className="hover:text-[#E7CB8D] transition-colors"
+                    className="hover:text-[#AD707B] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -130,8 +130,8 @@ export const Footer: React.FC = () => {
 
           {/* Customer Support */}
           <div className={footerVideo ? 'lg:col-span-3' : 'lg:col-span-4'}>
-            <h3 className="font-serif text-lg font-semibold text-[#D8B66A] mb-4">Customer Support</h3>
-            <ul className="space-y-2.5 text-sm text-[#F8F0E7]/90">
+            <h3 className="font-serif text-lg font-semibold text-[#3B2923] mb-4">Customer Support</h3>
+            <ul className="space-y-2.5 text-sm text-[#59443D]">
               {[
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Shipping Policy', path: '/policy/shipping' },
@@ -145,7 +145,7 @@ export const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate(item.path)}
-                    className="hover:text-[#E7CB8D] transition-colors"
+                    className="hover:text-[#AD707B] transition-colors"
                   >
                     {item.label}
                   </button>
@@ -154,11 +154,11 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Video Placement B – Luxury Footer Brand Presentation (Distinct from Placement A) */}
+          {/* Video Placement B – Brand Film */}
           {footerVideo && (
             <div className="lg:col-span-3">
-              <h3 className="font-serif text-lg font-semibold text-[#D8B66A] mb-4">Brand Film</h3>
-              <div className="rounded-xl overflow-hidden border border-[#D8B66A]/45 bg-[#35101D] shadow-[0_12px_28px_rgba(20,4,10,0.42)]">
+              <h3 className="font-serif text-lg font-semibold text-[#3B2923] mb-4">Brand Film</h3>
+              <div className="rounded-xl overflow-hidden border border-[#C98791]/45 bg-[#1E1816]">
                 <LuxuryVideoPlayer
                   src={footerVideo.url}
                   poster={footerVideo.posterUrl}
@@ -170,34 +170,21 @@ export const Footer: React.FC = () => {
                   lazyLoad
                   showNativeControls
                   preload="metadata"
-                  className="w-full"
+                  fitMode="cover-upper"
+                  className="w-full !aspect-[2/1]"
                 />
-                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-t border-[#D8B66A]/25 bg-[#35101D]/95">
-                  <p className="text-[11px] text-[#F1DDE0] truncate">
-                    {footerVideo.title || 'Signature Jewellery Film'}
-                  </p>
-                  {footerVideo.productId && (
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/product/${footerVideo.productId}`)}
-                      className="text-[11px] font-semibold text-[#D8B66A] hover:text-[#FFF8F0] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      View Piece
-                    </button>
-                  )}
-                </div>
               </div>
             </div>
           )}
         </div>
 
         {/* Copyright */}
-        <div className="mt-10 pt-6 border-t border-[#D8B66A]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E8C9CE]/85">
+        <div className="mt-10 pt-6 border-t border-[#C98791]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#59443D]">
           <p>© {currentYear} Tara Imitation Jewelry. All Rights Reserved.</p>
           <button
             type="button"
             onClick={() => navigate('/admin')}
-            className="text-[#D8B66A] hover:text-[#FFF8F0] transition-colors font-medium"
+            className="text-[#AD707B] hover:text-[#3B2923] transition-colors font-medium"
           >
             Owner Dashboard
           </button>

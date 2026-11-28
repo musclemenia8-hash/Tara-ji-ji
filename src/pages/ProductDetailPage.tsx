@@ -167,14 +167,14 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
   if (!product) {
     return (
       <main className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <h1 className="font-serif text-3xl text-[#FFF8F0] mb-2">Design Not Found</h1>
-        <p className="text-sm text-[#F1DDE0] mb-6">
+        <h1 className="font-serif text-3xl text-[#3B2923] mb-2">Design Not Found</h1>
+        <p className="text-sm text-[#59443D] mb-6">
           This jewellery design may have been moved or updated.
         </p>
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="px-6 py-2.5 rounded-lg bg-[#D8B66A] text-[#481322] text-sm font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
+          className="px-6 py-2.5 rounded-lg bg-[#C98791] text-[#FFF8F0] text-sm font-semibold hover:bg-[#AD707B] transition-colors"
         >
           Return to Homepage
         </button>
@@ -217,21 +217,21 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
 
   return (
     <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
-      {/* Breadcrumb on Royal Burgundy */}
-      <nav aria-label="Breadcrumb" className="text-xs text-[#E8C9CE] mb-5 flex items-center gap-2 flex-wrap">
-        <button type="button" onClick={() => navigate('/')} className="hover:text-[#D8B66A] transition-colors">
+      {/* Breadcrumb on Warm Champagne Cream */}
+      <nav aria-label="Breadcrumb" className="text-xs text-[#59443D] mb-5 flex items-center gap-2 flex-wrap">
+        <button type="button" onClick={() => navigate('/')} className="hover:text-[#AD707B] transition-colors">
           Home
         </button>
         <span aria-hidden="true">/</span>
         <button
           type="button"
           onClick={() => navigate(`/category/${product.categoryId}`)}
-          className="hover:text-[#D8B66A] transition-colors"
+          className="hover:text-[#AD707B] transition-colors"
         >
           {product.categoryName}
         </button>
         <span aria-hidden="true">/</span>
-        <span className="text-[#FFF8F0] font-semibold tabular-nums">{product.code}</span>
+        <span className="text-[#3B2923] font-semibold tabular-nums">{product.code}</span>
       </nav>
 
       {/* Main Split: Sticky Gallery Left + Champagne Ivory Purchase Module Right */}
@@ -239,8 +239,8 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
         {/* Image & Connected Video Gallery */}
         <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-3">
           <div
-            className={`relative rounded-2xl overflow-hidden border border-[#D8B66A]/55 shadow-[0_16px_42px_rgba(24,5,11,0.36)] ${
-              activeSlot?.kind === 'video' ? 'bg-[#220912]' : 'aspect-[4/5] bg-[#FFF8F0]'
+            className={`relative rounded-2xl overflow-hidden border border-[#C98791]/45 shadow-[0_12px_32px_rgba(73,57,44,0.12)] ${
+              activeSlot?.kind === 'video' ? 'bg-[#1E1816]' : 'aspect-[4/5] bg-[#FFF8F0]'
             }`}
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -259,7 +259,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
             }}
           >
             {activeSlot?.kind === 'video' && activeSlot.url ? (
-              <div className="w-full flex items-center justify-center bg-[#220912]">
+              <div className="w-full flex items-center justify-center bg-[#1E1816]">
                 <LuxuryVideoPlayer
                   src={activeSlot.url}
                   poster={activeSlot.posterUrl}
@@ -285,16 +285,16 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   type="button"
                   onClick={() => setLightboxOpen(true)}
                   aria-label="Open full screen zoom"
-                  className="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-[#481322]/90 border border-[#D8B66A]/65 text-[#FFF8F0] text-xs font-medium flex items-center gap-1.5 hover:bg-[#35101D] transition-colors shadow-sm"
+                  className="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-[#AD707B]/90 border border-[#F3DADD]/65 text-[#FFF8F0] text-xs font-medium flex items-center gap-1.5 hover:bg-[#C98791] transition-colors shadow-sm"
                 >
-                  <Expand className="w-3.5 h-3.5 text-[#D8B66A]" />
+                  <Expand className="w-3.5 h-3.5 text-[#F3DADD]" />
                   <span>Full View</span>
                 </button>
               </>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F8F0E7]">
                 <ImageIcon className="w-8 h-8 text-[#B99146] mb-3" strokeWidth={1.5} />
-                <p className="font-serif text-xl text-[#481322]">{activeSlot?.label}</p>
+                <p className="font-serif text-xl text-[#3B2923]">{activeSlot?.label}</p>
                 <p className="text-xs text-[#59443D] mt-1.5 max-w-xs">
                   This photo slot has not been uploaded by the owner yet.
                 </p>
@@ -310,7 +310,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                     setActiveSlotIdx((prev) => (prev - 1 + gallerySlots.length) % gallerySlots.length)
                   }
                   aria-label="Previous media"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#481322]/85 border border-[#D8B66A]/55 text-[#FFF8F0] flex items-center justify-center hover:bg-[#D8B66A] hover:text-[#481322] transition-colors shadow-sm"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#AD707B]/85 border border-[#F3DADD]/55 text-[#FFF8F0] flex items-center justify-center hover:bg-[#C98791] transition-colors shadow-sm"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -318,7 +318,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   type="button"
                   onClick={() => setActiveSlotIdx((prev) => (prev + 1) % gallerySlots.length)}
                   aria-label="Next media"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#481322]/85 border border-[#D8B66A]/55 text-[#FFF8F0] flex items-center justify-center hover:bg-[#D8B66A] hover:text-[#481322] transition-colors shadow-sm"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#AD707B]/85 border border-[#F3DADD]/55 text-[#FFF8F0] flex items-center justify-center hover:bg-[#C98791] transition-colors shadow-sm"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -346,8 +346,8 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                     onClick={() => setActiveSlotIdx(idx)}
                     className={`rounded-xl overflow-hidden border text-left transition-all ${
                       isSelected
-                        ? 'border-[#D8B66A] ring-2 ring-[#D8B66A]/65 bg-[#FFF8F0]'
-                        : 'border-[#D8B66A]/35 bg-[#F8F0E7] hover:border-[#D8B66A]'
+                        ? 'border-[#C98791] ring-2 ring-[#C98791]/55 bg-[#FFF8F0]'
+                        : 'border-[#D8B66A]/40 bg-[#F8F0E7] hover:border-[#C98791]'
                     }`}
                   >
                     <div className="aspect-[4/3] bg-[#FFF8F0] overflow-hidden flex items-center justify-center relative">
@@ -360,9 +360,9 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full bg-[#35101D]" />
+                            <div className="w-full h-full bg-[#1E1816]" />
                           )}
-                          <span className="absolute inset-0 bg-[#220912]/45 flex items-center justify-center text-[#D8B66A]">
+                          <span className="absolute inset-0 bg-[#3B2923]/40 flex items-center justify-center text-[#F3DADD]">
                             <Film className="w-5 h-5" />
                           </span>
                         </>
@@ -375,7 +375,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                         />
                       )}
                     </div>
-                    <p className="px-2 py-1.5 text-[11px] font-semibold text-[#481322] truncate text-center">
+                    <p className="px-2 py-1.5 text-[11px] font-semibold text-[#3B2923] truncate text-center">
                       {slot.slot}. {slot.shortLabel}
                     </p>
                   </button>
@@ -387,10 +387,10 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
 
         {/* Product Info & Contiguous Purchase Module — Champagne Ivory Surface */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="bg-[#F8F0E7] border border-[#D8B66A]/55 rounded-2xl p-5 sm:p-7 space-y-5 shadow-[0_16px_42px_rgba(24,5,11,0.34)]">
+          <div className="bg-[#F8F0E7] border border-[#C98791]/45 rounded-2xl p-5 sm:p-7 space-y-5 shadow-[0_12px_32px_rgba(73,57,44,0.1)]">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#59443D] tabular-nums">
-                <span className="font-semibold text-[#6B1F35]">{product.categoryName}</span>
+                <span className="font-semibold text-[#AD707B]">{product.categoryName}</span>
                 <span aria-hidden="true">·</span>
                 <span>ID: {product.code}</span>
                 {product.stock !== null && (
@@ -409,7 +409,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
               <div className="mt-4 pt-4 border-t border-[#D8B66A]/35">
                 {hasPrice ? (
                   <div>
-                    <p className="text-2xl sm:text-3xl font-bold text-[#6B1F35] tabular-nums">
+                    <p className="text-2xl sm:text-3xl font-bold text-[#AD707B] tabular-nums">
                       {formatINR(product.price!)}
                     </p>
                     <p className="text-xs text-[#59443D] mt-1">
@@ -432,12 +432,12 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
               {hasPrice && (
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-semibold text-[#59443D]">Quantity</span>
-                  <div className="inline-flex items-center border border-[#D8B66A]/65 rounded-lg bg-[#FFF8F0]">
+                  <div className="inline-flex items-center border border-[#C98791]/60 rounded-lg bg-[#FFF8F0]">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
-                      className="w-9 h-9 flex items-center justify-center text-[#481322] hover:bg-[#F1DDE0] rounded-l-lg transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-[#3B2923] hover:bg-[#F3DADD] rounded-l-lg transition-colors"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -448,7 +448,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(50, q + 1))}
                       aria-label="Increase quantity"
-                      className="w-9 h-9 flex items-center justify-center text-[#481322] hover:bg-[#F1DDE0] rounded-r-lg transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-[#3B2923] hover:bg-[#F3DADD] rounded-r-lg transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -456,13 +456,13 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                 </div>
               )}
 
-              {/* Primary CTA Row: Secondary Ivory Add to Cart + Primary Gold Buy Now */}
+              {/* Primary CTA Row: Outline Dusty Rose Add to Cart + Primary Dusty Rose Buy Now */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   disabled={!hasPrice}
                   onClick={() => addToCart(product.id, quantity)}
-                  className="py-3 px-4 rounded-xl bg-[#FFF8F0] border border-[#6B1F35]/45 text-[#6B1F35] text-sm font-semibold hover:bg-[#E8C9CE] hover:border-[#6B1F35] disabled:opacity-45 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                  className="py-3 px-4 rounded-xl bg-[#FFF8F0] border border-[#C98791] text-[#AD707B] text-sm font-semibold hover:bg-[#F3DADD] hover:border-[#AD707B] disabled:opacity-45 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add to Cart</span>
@@ -472,23 +472,23 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   type="button"
                   disabled={!hasPrice}
                   onClick={() => startBuyNowSingle(product.id, quantity)}
-                  className="py-3 px-4 rounded-xl bg-[#D8B66A] text-[#481322] text-sm font-bold hover:bg-[#B99146] hover:text-[#FFF8F0] disabled:opacity-45 disabled:cursor-not-allowed transition-colors shadow-sm"
+                  className="py-3 px-4 rounded-xl bg-[#C98791] text-[#FFF8F0] text-sm font-bold hover:bg-[#AD707B] disabled:opacity-45 disabled:cursor-not-allowed transition-colors shadow-sm"
                 >
                   Buy Now
                 </button>
               </div>
 
-              {/* Secondary Utility Row: Dark Luxury Wishlist + Blush WhatsApp */}
+              {/* Secondary Utility Row: Deep Dusty Rose Wishlist + Soft Rose WhatsApp */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => toggleWishlist(product.id)}
-                  className="py-2.5 px-4 rounded-xl bg-[#481322] border border-[#D8B66A]/70 text-[#FFF8F0] text-sm font-medium hover:bg-[#35101D] transition-colors flex items-center justify-center gap-2"
+                  className="py-2.5 px-4 rounded-xl bg-[#AD707B] border border-[#D8B66A]/65 text-[#FFF8F0] text-sm font-medium hover:bg-[#C98791] transition-colors flex items-center justify-center gap-2"
                 >
                   <Heart
                     className="w-4 h-4"
-                    fill={saved ? '#D8B66A' : 'none'}
-                    color="#D8B66A"
+                    fill={saved ? '#F3DADD' : 'none'}
+                    color="#F3DADD"
                   />
                   <span>{saved ? 'Saved in Wishlist' : 'Add to Wishlist'}</span>
                 </button>
@@ -497,9 +497,9 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   href={buildWhatsAppInquiryUrl(product.name, product.code, settings.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-4 rounded-xl bg-[#F1DDE0] border border-[#6B1F35]/25 text-[#481322] text-sm font-semibold hover:bg-[#E8C9CE] transition-colors flex items-center justify-center gap-2"
+                  className="py-2.5 px-4 rounded-xl bg-[#F3DADD] border border-[#C98791]/45 text-[#3B2923] text-sm font-semibold hover:bg-[#E8C1C2] transition-colors flex items-center justify-center gap-2"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#6B1F35]" />
+                  <MessageCircle className="w-4 h-4 text-[#AD707B]" />
                   <span>Inquire on WhatsApp</span>
                 </a>
               </div>
@@ -507,7 +507,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
 
             {/* Description */}
             <div className="pt-4 border-t border-[#D8B66A]/35">
-              <h2 className="font-serif text-xl font-semibold text-[#481322] mb-2">
+              <h2 className="font-serif text-xl font-semibold text-[#3B2923] mb-2">
                 Design &amp; Craftsmanship
               </h2>
               <p className="text-sm text-[#59443D] leading-relaxed">{product.description}</p>
@@ -516,7 +516,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
             {/* Specifications */}
             {product.specifications && Object.keys(product.specifications).length > 0 && (
               <div className="pt-4 border-t border-[#D8B66A]/35">
-                <h2 className="font-serif text-xl font-semibold text-[#481322] mb-3">
+                <h2 className="font-serif text-xl font-semibold text-[#3B2923] mb-3">
                   Specifications
                 </h2>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -562,20 +562,20 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
           </div>
 
           {/* Genuine Product Reviews — Champagne Ivory Panel */}
-          <div className="bg-[#F8F0E7] border border-[#D8B66A]/55 rounded-2xl p-5 sm:p-6 shadow-[0_12px_32px_rgba(24,5,11,0.3)]">
+          <div className="bg-[#F8F0E7] border border-[#C98791]/45 rounded-2xl p-5 sm:p-6 shadow-[0_10px_28px_rgba(73,57,44,0.08)]">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h2 className="font-serif text-xl font-semibold text-[#481322]">Customer Reviews</h2>
+              <h2 className="font-serif text-xl font-semibold text-[#3B2923]">Customer Reviews</h2>
               <button
                 type="button"
                 onClick={() => setShowReviewBox((v) => !v)}
-                className="text-xs font-semibold text-[#6B1F35] underline hover:text-[#481322]"
+                className="text-xs font-semibold text-[#AD707B] underline hover:text-[#3B2923]"
               >
                 Write a Review
               </button>
             </div>
 
             {showReviewBox && (
-              <form onSubmit={handleReviewSubmit} className="mb-5 p-4 rounded-xl bg-[#FFF8F0] border border-[#D8B66A]/55 space-y-3">
+              <form onSubmit={handleReviewSubmit} className="mb-5 p-4 rounded-xl bg-[#FFF8F0] border border-[#C98791]/50 space-y-3">
                 <input
                   type="text"
                   required
@@ -584,7 +584,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   value={reviewName}
                   onChange={(e) => setReviewName(e.target.value)}
                   placeholder="Your Name"
-                  className="w-full px-3 py-2 rounded-lg bg-[#F8F0E7] border border-[#D8B66A]/50 text-sm text-[#3B2923] focus:outline-none focus:border-[#6B1F35]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F8F0E7] border border-[#C98791]/50 text-sm text-[#3B2923] focus:outline-none focus:border-[#AD707B]"
                 />
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
@@ -601,11 +601,11 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
                   placeholder="Share your thoughts on this piece..."
-                  className="w-full px-3 py-2 rounded-lg bg-[#F8F0E7] border border-[#D8B66A]/50 text-sm text-[#3B2923] focus:outline-none focus:border-[#6B1F35]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F8F0E7] border border-[#C98791]/50 text-sm text-[#3B2923] focus:outline-none focus:border-[#AD707B]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-[#481322] text-[#FFF8F0] border border-[#D8B66A]/65 text-xs font-semibold hover:bg-[#35101D]"
+                  className="px-4 py-2 rounded-lg bg-[#C98791] text-[#FFF8F0] text-xs font-semibold hover:bg-[#AD707B] transition-colors"
                 >
                   Submit for Approval
                 </button>
@@ -621,7 +621,7 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                 {productReviews.map((rev) => (
                   <div key={rev.id} className="p-3.5 rounded-xl bg-[#FFF8F0] border border-[#D8B66A]/35">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-semibold text-[#481322]">{rev.customerName}</span>
+                      <span className="text-xs font-semibold text-[#AD707B]">{rev.customerName}</span>
                       <div className="flex items-center gap-0.5">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star key={i} className="w-3.5 h-3.5" fill={i < rev.rating ? '#D8B66A' : 'none'} color="#B99146" />
@@ -637,14 +637,14 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
         </div>
       </div>
 
-      {/* Related Products on Royal Burgundy */}
+      {/* Related Products on Warm Champagne Cream */}
       {relatedProducts.length > 0 && (
-        <section className="mt-14 pt-10 border-t border-[#D8B66A]/30">
+        <section className="mt-14 pt-10 border-t border-[#C98791]/35">
           <div className="mb-7">
-            <p className="text-xs tracking-[0.22em] text-[#D8B66A] font-semibold uppercase">
+            <p className="text-xs tracking-[0.22em] text-[#AD707B] font-semibold uppercase">
               You May Also Admire
             </p>
-            <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-[#FFF8F0]">
+            <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-[#3B2923]">
               Related Designs
             </h2>
           </div>
@@ -656,21 +656,21 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
         </section>
       )}
 
-      {/* Full-Screen Zoom Lightbox — Dark Wine Stage */}
+      {/* Full-Screen Zoom Lightbox */}
       {lightboxOpen && activeSlot?.kind === 'image' && activeSlot?.url && (
         <div
-          className="fixed inset-0 z-50 bg-[#220912]/95 flex flex-col items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#1E1816]/95 flex flex-col items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Full Image Preview"
         >
           <div className="w-full max-w-4xl flex items-center justify-between text-[#FFF8F0] mb-3">
-            <span className="text-xs sm:text-sm font-medium text-[#E8C9CE]">{activeSlot.label}</span>
+            <span className="text-xs sm:text-sm font-medium text-[#F3DADD]">{activeSlot.label}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setZoomScale((z) => (z === 1 ? 1.85 : 1))}
-                className="px-3.5 py-1.5 rounded-lg bg-[#D8B66A] text-[#481322] text-xs font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
+                className="px-3.5 py-1.5 rounded-lg bg-[#D8B66A] text-[#3B2923] text-xs font-semibold hover:bg-[#B99146] hover:text-[#FFF8F0] transition-colors"
               >
                 {zoomScale === 1 ? 'Zoom In' : 'Reset Zoom'}
               </button>
@@ -681,14 +681,14 @@ export const ProductDetailPage: React.FC<{ productId: string }> = ({ productId }
                   setZoomScale(1);
                 }}
                 aria-label="Close full screen preview"
-                className="w-9 h-9 rounded-full bg-[#481322] border border-[#D8B66A]/65 text-[#FFF8F0] hover:bg-[#6B1F35] flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-[#AD707B] border border-[#F3DADD]/65 text-[#FFF8F0] hover:bg-[#C98791] flex items-center justify-center transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
           </div>
 
-          <div className="max-w-4xl max-h-[82vh] overflow-auto rounded-xl border border-[#D8B66A]/45 bg-[#35101D]">
+          <div className="max-w-4xl max-h-[82vh] overflow-auto rounded-xl border border-[#C98791]/45 bg-[#2A201D]">
             <img
               src={activeSlot.url}
               alt={product.name}

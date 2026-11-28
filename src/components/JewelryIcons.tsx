@@ -33,7 +33,7 @@ export const BrandLogoMark: React.FC<{
       className={`${dim} rounded-full shrink-0 border border-[#D8B66A] bg-gradient-to-br from-[#FFF8F0] to-[#F8F0E7] flex items-center justify-center shadow-[inset_0_0_0_2px_rgba(216,182,106,0.3)]`}
       aria-label="Tara Imitation Jewelry Monogram"
     >
-      <span className="font-serif text-base sm:text-lg font-semibold tracking-wider text-[#6B1F35] leading-none">
+      <span className="font-serif text-base sm:text-lg font-semibold tracking-wider text-[#AD707B] leading-none">
         T
       </span>
     </div>

@@ -93,6 +93,7 @@ interface StoreContextValue {
   moderateReview: (review: Review, approved: boolean) => Promise<void>;
   deleteReview: (reviewId: string) => Promise<void>;
   recordOrderIntent: (intent: OrderIntent) => Promise<void>;
+  customerOrders: OrderIntent[];
 
   // Cart & Wishlist
   cart: CartItem[];
@@ -139,6 +140,19 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 
 const CART_STORAGE_KEY = 'tara_cart_v1';
 const WISHLIST_STORAGE_KEY = 'tara_wishlist_v1';
+const ORDERS_STORAGE_KEY = 'tara_customer_orders_v1';
+
+function readStoredOrders(): OrderIntent[] {
+  try {
+    const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((o) => typeof o?.id === 'string' && Array.isArray(o?.items));
+  } catch {
+    return [];
+  }
+}
 
 function readStoredCart(): CartItem[] {
   try {
@@ -180,6 +194,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [cart, setCart] = useState<CartItem[]>(() => readStoredCart());
   const [wishlist, setWishlist] = useState<string[]>(() => readStoredWishlist());
+  const [customerOrders, setCustomerOrders] = useState<OrderIntent[]>(() => readStoredOrders());
   const [buyNowItems, setBuyNowItems] = useState<CartItem[] | null>(null);
 
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
@@ -1011,6 +1026,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const recordOrderIntent = useCallback(async (intent: OrderIntent) => {
+    setCustomerOrders((prev) => {
+      const next = [intent, ...prev.filter((o) => o.id !== intent.id)].slice(0, 50);
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
     try {
       await setDoc(doc(db, 'orderIntents', intent.id), intent);
     } catch (error) {
@@ -1050,6 +1074,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     moderateReview,
     deleteReview,
     recordOrderIntent,
+    customerOrders,
     cart,
     wishlist,
     cartCount,
